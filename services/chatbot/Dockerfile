@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.15.3-slim
 # Install required system packages for compiling hnswlib
 RUN apt-get update && apt-get install -y \
     build-essential \
