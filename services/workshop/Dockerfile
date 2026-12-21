@@ -12,7 +12,7 @@
 # limitations under the License.
 
 
-FROM python:3.11-alpine AS build
+FROM python:3.15.3-alpine AS build
 # Not using alpine based on suggestion
 # https://pythonspeed.com/articles/alpine-docker-python/
 
@@ -35,7 +35,7 @@ WORKDIR /app
 COPY ./ /app
 RUN pip install wheel && pip wheel . --wheel-dir /app/wheels
 
-FROM python:3.11-alpine
+FROM python:3.15.3-alpine
 COPY --from=build /app /app
 WORKDIR /app
 RUN apk update && apk add --no-cache postgresql-libs curl cairo
